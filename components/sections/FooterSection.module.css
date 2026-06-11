@@ -1,0 +1,219 @@
+.section {
+    position: relative;
+    width: 100%;
+    min-height: 58vh;
+    background-color: transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    /* Pulling it out of the main padding to make it full screen */
+    margin-left: calc(-1 * var(--rail-offset));
+    width: 100vw;
+}
+
+.sunsetSky {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 44vh;
+    z-index: 1;
+    pointer-events: none;
+    background:
+        radial-gradient(120% 70% at 50% 100%, rgba(255, 189, 70, 0.42) 0%, rgba(255, 137, 20, 0.24) 28%, rgba(198, 43, 12, 0.12) 48%, rgba(0, 0, 0, 0) 72%),
+        linear-gradient(180deg, rgba(102, 16, 6, 0) 0%, rgba(127, 22, 8, 0.45) 24%, rgba(159, 31, 8, 0.78) 56%, rgba(11, 9, 8, 1) 100%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 22%, black 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, black 22%, black 100%);
+}
+
+.sunDisk {
+    position: absolute;
+    left: 50%;
+    bottom: 25%;
+    width: clamp(120px, 25vw, 360px);
+    height: clamp(48px, 10vw, 132px);
+    transform: translateX(-50%);
+    border-radius: 999px 999px 0 0;
+    background: radial-gradient(ellipse at center bottom, #ffe075 0%, #ffbf36 48%, #ff8f16 100%);
+    filter: blur(0.2px);
+    opacity: 0.86;
+}
+
+.cloudBandTop,
+.cloudBandMid,
+.cloudBandRight {
+    position: absolute;
+    height: 10px;
+    border-radius: 999px;
+    filter: blur(1.2px);
+    background: linear-gradient(90deg, rgba(255, 122, 63, 0.04), rgba(255, 146, 83, 0.26), rgba(255, 122, 63, 0.04));
+    opacity: 0.85;
+}
+
+.cloudBandTop {
+    width: 32%;
+    left: 4%;
+    top: 36%;
+}
+
+.cloudBandMid {
+    width: 26%;
+    left: 16%;
+    top: 44%;
+}
+
+.cloudBandRight {
+    width: 22%;
+    right: 8%;
+    top: 50%;
+}
+
+.content {
+    position: absolute;
+    left: 50%;
+    transform: translateX(calc(-50% + 30px));
+    bottom: 22vh;
+    z-index: 12;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    text-align: center;
+}
+
+.title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(2.7rem, 7.8vw, 8.3rem);
+    font-weight: 400;
+    color: #FFFFFF;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    line-height: 1;
+    text-shadow: 0 0 40px rgba(255, 255, 255, 0.2);
+    text-align: center;
+    white-space: nowrap;
+}
+
+.subtitle {
+    font-family: 'Ephesis', cursive;
+    font-size: clamp(1.15rem, 1.9vw, 1.75rem);
+    color: #999999;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+    line-height: 1;
+}
+
+/* ----- The Horizon ----- */
+.horizonContainer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100vw;
+    height: 40vh;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 6;
+    display: flex;
+    justify-content: center;
+}
+
+.horizonContainer::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 54%;
+    width: clamp(120px, 25vw, 360px);
+    height: clamp(48px, 10vw, 132px);
+    transform: translateX(-50%);
+    border-radius: 999px 999px 0 0;
+    background: radial-gradient(ellipse at center bottom, #ffe075 0%, #ffbf36 48%, #ff8f16 100%);
+    opacity: 0.72;
+    filter: blur(0.4px);
+    z-index: 7;
+    pointer-events: none;
+}
+
+.horizonCurve {
+    position: absolute;
+    bottom: calc(-3000px + 20vh);
+    left: 50%;
+    transform: translateX(-50%);
+    width: 3000px;
+    height: 3000px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center bottom, #ffe075 0%, #ffbf36 48%, #ff8f16 100%);
+    box-shadow:
+        0 -3px 14px rgba(255, 222, 164, 0.88),
+        0 -16px 54px rgba(255, 171, 84, 0.58),
+        inset 0 10px 50px rgba(255, 233, 186, 0.06);
+    z-index: 7;
+}
+
+.horizonGlow {
+    position: absolute;
+    bottom: calc(-3000px + 20vh);
+    left: 50%;
+    transform: translateX(-50%);
+    width: 3000px;
+    height: 3000px;
+    border-radius: 50%;
+    background-color: transparent;
+    box-shadow:
+        0 -6px 22px 3px rgba(255, 238, 194, 0.86),
+        0 -28px 110px 14px rgba(255, 178, 92, 0.58),
+        0 -80px 260px 55px rgba(255, 130, 58, 0.28);
+    /* Deep massive ambient light */
+    z-index: 8;
+    pointer-events: none;
+    mix-blend-mode: lighten;
+    animation: arcEmit 4.8s ease-in-out infinite;
+
+    -webkit-mask-image: radial-gradient(ellipse 220vw 340px at top center, black 0%, black 88%, transparent 100%);
+    mask-image: radial-gradient(ellipse 220vw 340px at top center, black 0%, black 88%, transparent 100%);
+}
+
+@keyframes arcEmit {
+    0%, 100% {
+        opacity: 0.85;
+        transform: translateX(-50%) translateY(0);
+    }
+    50% {
+        opacity: 1;
+        transform: translateX(-50%) translateY(-1px);
+    }
+}
+
+@media (max-width: 768px) {
+    .section {
+        min-height: 46vh;
+    }
+
+    .content {
+        bottom: 21vh;
+        align-items: center;
+        transform: translateX(-50%);
+    }
+
+    .title {
+        font-size: clamp(1.8rem, 10.2vw, 2.9rem);
+        text-align: center;
+        white-space: nowrap;
+    }
+
+    .subtitle {
+        font-size: clamp(1rem, 4.8vw, 1.3rem);
+        letter-spacing: 0.06em;
+        text-align: center;
+    }
+}
+
+@media (max-width: 1024px) {
+    .section {
+        margin-left: 0;
+        width: 100%;
+    }
+}

@@ -1,0 +1,120 @@
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 100px 5%;
+    text-align: center;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at top, rgba(255, 255, 255, 0.12), transparent 28%),
+        linear-gradient(180deg, #060606 0%, #000 35%, #000 72%, #040404 100%);
+}
+
+.bgDrift {
+    position: absolute;
+    width: min(70vw, 850px);
+    height: min(70vw, 850px);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.03) 38%, rgba(255, 255, 255, 0) 70%);
+    filter: blur(30px);
+    z-index: 1;
+    pointer-events: none;
+}
+
+.content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+}
+
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 18px;
+    min-height: 48px;
+    background: linear-gradient(180deg, rgba(14, 14, 14, 0.96), rgba(8, 8, 8, 0.98));
+    border: 2px solid rgba(255, 255, 255, 0.72);
+    border-radius: 999px;
+    font-family: "Orbitron", var(--font-body);
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    color: rgba(255, 255, 255, 0.96);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.12),
+        0 0 0 1px rgba(255, 255, 255, 0.08),
+        0 0 20px rgba(255, 255, 255, 0.18),
+        0 0 40px rgba(255, 255, 255, 0.14);
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.12);
+}
+
+.title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(2rem, 5vw, 4rem);
+    /* Reduced the massive font size since the text is much longer now */
+    line-height: 1.1;
+    color: var(--text-primary);
+    letter-spacing: 0.08em;
+}
+
+.highlight {
+    font-size: clamp(1.5rem, 4vw, 3.5rem);
+    /* Make highlight slightly smaller to fit well */
+    background: linear-gradient(135deg, var(--accent-cyan), var(--accent-cyan-dim));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.subtitle {
+    font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+    color: var(--text-secondary);
+    line-height: 1.8;
+    max-width: 600px;
+    font-weight: 300;
+}
+
+.gearIcons {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.gearBadge {
+    padding: 8px 18px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 8px;
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    letter-spacing: 0.05em;
+    opacity: 1;
+}
+
+@media (max-width: 768px) {
+    .title {
+        font-size: clamp(1.5rem, 8vw, 2.5rem);
+    }
+
+    .gearIcons {
+        gap: 8px;
+    }
+
+    .gearBadge {
+        font-size: 0.7rem;
+        padding: 6px 12px;
+    }
+}
